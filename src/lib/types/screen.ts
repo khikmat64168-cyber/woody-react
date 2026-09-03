@@ -1,4 +1,4 @@
-import { Member } from './member';
+import { Client } from './client';
 import { Order } from './order';
 import { Product } from './product';
 
@@ -11,15 +11,15 @@ export interface AppRootState {
 }
 /** HOMEPAGE  */
 export interface HomePageState {
-  popularDishes: Product[];
-  newDishes: Product[];
-  topUsers: Member[];
+  popularFurnitures: Product[];
+  newFurnitures: Product[];
+  topUsers: Client[];
 }
 
 /** PRODUCTS PAGE */
 
 export interface ProductsPageState {
-  restaurant: Member | null;
+  shop: Client | null;
   choosenProduct: Product | null;
   products: Product[];
 }

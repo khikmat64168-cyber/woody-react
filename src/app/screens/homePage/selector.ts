@@ -4,14 +4,14 @@ import HomePage from '.';
 
 const selectHomPage = (state: AppRootState) => state.homePage;
 
-export const retrievePopularDishes = createSelector(
+export const retrievePopularFurnitures = createSelector(
   selectHomPage,
-  (HomePage) => HomePage.popularDishes,
+  (HomePage) => HomePage.popularFurnitures,
 );
 
-export const retrieveNewDishes = createSelector(
+export const retrieveNewFurnitures = createSelector(
   selectHomPage,
-  (HomePage) => HomePage.newDishes,
+  (HomePage) => HomePage.newFurnitures,
 );
 
 export const retrieveTopUsers = createSelector(

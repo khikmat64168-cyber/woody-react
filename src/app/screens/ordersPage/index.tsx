@@ -17,7 +17,7 @@ import OrderService from '../../services/OrderService';
 import { useGlobals } from '../../hooks/useGlobals';
 import { serverApi } from '../../../lib/config';
 import { useHistory } from 'react-router-dom';
-import { MemberType } from '../../../lib/enums/member.enum';
+import { ClientType } from '../../../lib/enums/client.enum';
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setPauseOrders: (data: Order[]) => dispatch(setPauseOrders(data)),
@@ -28,10 +28,10 @@ const actionDispatch = (dispatch: Dispatch) => ({
 export default function OrdersPage() {
   const { setFinishedOrders, setPauseOrders, setProcessOrders } =
     actionDispatch(useDispatch());
-  const [value, setValue] = useState('3');
+  const [value, setValue] = useState('1'); // Boshlang'ich tab
   const { authMember, orderBuilder } = useGlobals();
   const history = useHistory();
-  const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
+  const [orderInquiry] = useState<OrderInquiry>({
     limit: 5,
     page: 1,
     orderStatus: OrderStatus.PAUSE,
@@ -50,58 +50,58 @@ export default function OrdersPage() {
       .catch((err) => console.log(err));
 
     order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.FINISH })
+      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.DELIVERED })
       .then((data) => setFinishedOrders(data))
       .catch((err) => console.log(err));
   }, [orderInquiry, orderBuilder]);
 
   /** HANDLERS */
-
   const handleChange = (e: SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
 
-  if (!authMember) history.push('/');
+  if (!authMember) {
+    history.push('/');
+    return null;
+  }
 
   return (
     <div className={'order-page'}>
-      <Container className="order-container">
+      <Container className="order-container" maxWidth="lg">
+        {/* CHAP BO'LIM - TABLAR VA BUYURTMALAR */}
         <Stack className={'order-left'}>
           <TabContext value={value}>
             <Box className={'order-nav-frame'}>
-              <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tabs
-                  value={value}
-                  onChange={handleChange}
-                  aria-label="basic tabs example"
-                  className={'table_list'}
-                >
-                  <Tab label="PAUSED ORDERS" value={'1'} />
-                  <Tab label="PROCESS ORDERS" value={'2'} />
-                  <Tab label="FINISHED ORDERS" value={'3'} />
-                </Tabs>
-              </Box>
+              <Tabs
+                value={value}
+                onChange={handleChange}
+                aria-label="cyber order tabs"
+                className={'table_list'}
+              >
+                <Tab label="PAUSED ORDERS" value={'1'} />
+                <Tab label="PROCESS ORDERS" value={'2'} />
+                <Tab label="FINISHED ORDERS" value={'3'} />
+              </Tabs>
             </Box>
+
             <Stack className={'order-main-content'}>
               <PausedOrders setValues={setValue} />
-              <ProcessOrders
-                setValues={function (value: string): void {
-                  throw new Error('Function not implemented.');
-                }}
-              />
+              <ProcessOrders setValues={setValue} />
               <FinishedOrders />
             </Stack>
           </TabContext>
         </Stack>
 
+        {/* O'NG BO'LIM - PROFIL VA KARTA MA'LUMOTLARI */}
         <Stack className={'order-right'}>
+          {/* USER INFO */}
           <Box className={'order-info-box'}>
-            <Box className={'member-box'}>
+            <Box className={'client-box'}>
               <div className={'order-user-img'}>
                 <img
                   src={
-                    authMember?.memberImage
-                      ? `${serverApi}/${authMember.memberImage}`
+                    authMember?.clientImage
+                      ? `${serverApi}/${authMember.clientImage}`
                       : '/icons/default-user.svg'
                   }
                   className={'order-user-avatar'}
@@ -110,7 +110,7 @@ export default function OrdersPage() {
                 <div className={'order-user-icon-box'}>
                   <img
                     src={
-                      authMember?.memberType === MemberType.RESTAURANT
+                      authMember?.clientType === ClientType.SHOP
                         ? '/icon/restaurant.svg'
                         : '/icons/user-badge.svg'
                     }
@@ -120,55 +120,51 @@ export default function OrdersPage() {
                 </div>
               </div>
               <span className={'order-user-name'}>
-                {authMember?.memberNick}
+                {authMember?.clientNick}
               </span>
               <span className={'order-user-prof'}>
-                {authMember?.memberType}
+                {authMember?.clientType}
               </span>
             </Box>
-            <Box className={'liner'}></Box>
+
+            <Box className={'liner'} />
+
             <Box className={'order-user-address'}>
-              <div style={{ display: 'flex' }}>
-                <LocationOnIcon />
-              </div>
+              <LocationOnIcon fontSize="small" />
               <div className={'spec-address-txt'}>
-                {authMember?.memberAddress
-                  ? authMember.memberAddress
-                  : 'Do not exist'}
+                {authMember?.clientAddress
+                  ? authMember.clientAddress
+                  : 'Address not specified'}
               </div>
             </Box>
           </Box>
-          <Box className={'order-info-box'} sx={{ mt: '15px' }}>
+
+          {/* CARD PAYMENT INFO */}
+          <Box className={'order-info-box'}>
             <input
               type={'text'}
               name={'cardNumber'}
               placeholder={'Card number : **** 4090 2002 7495'}
               className={'card-input'}
             />
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}
-            >
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <input
                 type={'text'}
                 name={'cardPeriod'}
-                placeholder={'07 / 24'}
+                placeholder={'07 / 28'}
                 className={'card-half-input'}
               />
               <input
                 type={'text'}
                 name={'cardCVV'}
-                placeholder={'CVV : 010'}
+                placeholder={'CVV : ***'}
                 className={'card-half-input'}
               />
             </div>
             <input
               type={'text'}
               name={'cardCreator'}
-              placeholder={'Justin Robertson'}
+              placeholder={'Cardholder Name'}
               className={'card-input'}
             />
             <div className={'cards-box'}>

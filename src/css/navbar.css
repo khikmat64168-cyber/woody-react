@@ -1,14 +1,14 @@
 .home-navbar {
   width: 100%;
-  height: 773px;
   display: flex;
-  background: url("/public/img/banner.webp");
+  background-color: #e78a07;
+  /* background: url("/public/img/banner.webp");
   background-size: cover;
+  background-position: center; */
 }
 
 .home-navbar .navbar-container {
-  margin-top: 55px;
-  height: 642px;
+  padding: 20px 0;
 }
 
 .home-navbar .navbar-container .menu {
@@ -17,24 +17,36 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
 }
 
 .home-navbar .navbar-container .menu .brand-logo {
-  width: 180px;
-  height: 40px;
+  width: 220px;
+  height: 60px;
 }
 
 .home-navbar .navbar-container .menu .links {
-  min-width: 700px;
+  @media (max-width: 768px) {
+    display: none;
+  }
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  white-space: nowrap;
 }
 
-.home-navbar .navbar-container .menu .links .login-button {
-  background: #3776cc;
+.home-navbar .navbar-container .menu .links .nav-auth-btn {
+  border: 2px solid #f8f8ff;
   color: #f8f8ff;
+  font-weight: 700;
+}
+
+.home-navbar .navbar-container .menu .links .nav-auth-btn:hover {
+  border: 2px solid #f8f8ff;
+  background: rgba(248, 248, 255, 0.15);
 }
 
 .home-navbar .navbar-container .menu .user-avatar {
@@ -54,13 +66,13 @@
 
 .home-navbar .underline {
   display: block;
-  content: "";
+  content: '';
   border-bottom: solid 2px #d7b686;
 }
 
 .home-navbar .hover-line:after {
   display: block;
-  content: "";
+  content: '';
   border-bottom: solid 2px #d7b686;
   transform: scaleX(0);
   transition: transform 250ms ease-in-out;
@@ -91,7 +103,7 @@
 .home-navbar .navbar-container .header-frame .detail .head-main-txt {
   width: 450px;
   height: 150px;
-  font-family: "Roboto Serif";
+  font-family: 'Roboto Serif';
   font-size: 50px;
   font-style: normal;
   font-weight: 500;
@@ -103,7 +115,7 @@
 .home-navbar .navbar-container .header-frame .detail .wel-txt {
   width: 510px;
   height: 42px;
-  font-family: "Roboto Serif";
+  font-family: 'Roboto Serif';
   font-size: 36px;
   font-style: normal;
   font-weight: 400;
@@ -116,7 +128,7 @@
   margin-top: 23px;
   width: 153px;
   height: 23px;
-  font-family: "Roboto Serif";
+  font-family: 'Roboto Serif';
   font-size: 20px;
   font-style: normal;
   font-weight: 400;
@@ -132,7 +144,7 @@
 .home-navbar .navbar-container .detail .signup .signup-button {
   width: 210px;
   height: 60px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: #1976d2;
   text-align: center;
   font-family: Poppins;
@@ -152,7 +164,7 @@
 .home-navbar .navbar-container .logo-frame .logo-img {
   width: 100%;
   height: 100%;
-  background: url("/public/img/logo.png");
+  background: url('/public/img/logo.png');
   background-size: contain;
   background-repeat: no-repeat;
   filter: invert(25%);
@@ -160,9 +172,9 @@
 
 .other-navbar {
   width: 100%;
-  height: 400px;
+  height: 650px;
   display: flex;
-  background: url("/public/img/banner.webp");
+  background: url('/public/img/yangi22.png');
   background-size: cover;
 }
 
@@ -179,8 +191,8 @@
 }
 
 .other-navbar .navbar-container .menu .brand-logo {
-  width: 180px;
-  height: 40px;
+  width: 220px;
+  height: 60px;
 }
 
 .other-navbar .navbar-container .menu .links {
@@ -191,9 +203,15 @@
   align-items: center;
 }
 
-.other-navbar .navbar-container .menu .links .login-button {
-  background: #3776cc;
+.other-navbar .navbar-container .menu .links .nav-auth-btn {
+  border: 2px solid #f8f8ff;
   color: #f8f8ff;
+  font-weight: 700;
+}
+
+.other-navbar .navbar-container .menu .links .nav-auth-btn:hover {
+  border: 2px solid #f8f8ff;
+  background: rgba(248, 248, 255, 0.15);
 }
 
 .other-navbar .navbar-container .menu .user-avatar {
@@ -213,13 +231,13 @@
 
 .other-navbar .underline {
   display: block;
-  content: "";
+  content: '';
   border-bottom: solid 2px #d7b686;
 }
 
 .other-navbar .hover-line:after {
   display: block;
-  content: "";
+  content: '';
   border-bottom: solid 2px #d7b686;
   transform: scaleX(0);
   transition: transform 250ms ease-in-out;
@@ -279,7 +297,7 @@
 .basket-info-box .product-name {
   margin-left: 11px;
   width: 185px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 20px;
@@ -289,7 +307,7 @@
 
 .basket-info-box .product-price {
   width: 80px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 600;
   font-size: 15px;
@@ -327,7 +345,7 @@
 .basket-order .price {
   width: 200px;
   display: flex;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 20px;

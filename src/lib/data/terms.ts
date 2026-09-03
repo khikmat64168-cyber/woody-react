@@ -1,6 +1,7 @@
 export const terms = [
-	'Making orders from the site is complete, live register to use communications you must pass.',
-	'This is why you cannot cancel your orders once you have paid for them check before making payments.',
-	'It is not possible to write and distribute personal ads without the permission of the admin.',
-	'All your actions are under the control of our restaurant administration, so please follow the general rules.',
+	'To place an order on our site, you must first register and complete your account details.',
+	'Once a payment for an order has been made, it cannot be cancelled — please double-check your order before confirming payment.',
+	'Product photos, descriptions, and prices may not be copied or redistributed without permission from Woody Home administration.',
+	'All purchases are covered by our standard warranty on manufacturing defects; please review the product page for details specific to each item.',
+	'By using this site, you agree to follow the general rules set by Woody Home administration.',
 ];

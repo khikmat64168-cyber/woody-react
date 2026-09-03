@@ -1,59 +1,65 @@
 .help-page {
   width: 100%;
-  height: auto;
+  min-height: 100vh;
   display: flex;
-  background: #f8f8ff;
+  background: #ffffff;
+  padding: 50px 0;
+  color: #343434;
 }
 
 .help-page .help-container {
-  margin-top: 50px;
-  margin-bottom: 50px;
-  flex-direction: row;
+  margin-top: 0;
+  margin-bottom: 0;
+  flex-direction: column;
 }
 
 .help-page .help-menu {
   width: 100%;
-  height: 60px;
+  height: auto;
   display: flex;
   flex-direction: row;
   justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
+  border-bottom: 1px solid #ececec;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
 }
 
-.help-page .help-menu .table-list {
-  display: flex;
-  justify-content: space-between;
+.help-page .table_list .MuiTabs-indicator {
+  background-color: #548b27;
+  height: 3px;
+  border-radius: 3px;
 }
 
-.help-page .css-1gsv261 {
-  width: 75%;
+.help-page .table_list .MuiTab-root {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #a9a9a9;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
 }
 
-.help-page .css-heg063-MuiTabs-flexContainer {
-  justify-content: space-between;
-}
-
-.help-page .css-19kzrtu {
-  padding-top: 24px;
+.help-page .table_list .MuiTab-root.Mui-selected {
+  color: #1b8348;
 }
 
 .help-page .help-main-content {
   width: 100%;
-  height: 1000px;
+  height: auto;
 }
 
 .help-page .rules-box {
-  padding: 24px;
+  padding: 30px;
   width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
+  background: #ffffff;
+  border: 2px solid #548b27;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25);
 }
 
 .rules-box .rules-frame {
@@ -64,12 +70,17 @@
 }
 
 .rules-box .rules-frame p {
-  border-bottom: 1px solid #dddddd;
-  color: #000000;
-  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  padding: 14px 4px;
+  border-bottom: 1px solid #ececec;
+  color: #343434;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 1rem;
-  letter-spacing: 0.00938em;
+  line-height: 1.6;
+}
+
+.rules-box .rules-frame p:last-child {
+  border-bottom: none;
 }
 
 .help-page .accordion-menu {
@@ -77,20 +88,46 @@
   height: auto;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.help-page .accordion-menu .MuiAccordion-root {
+  background: #ffffff;
+  border: 2px solid #548b27;
+  border-radius: 12px !important;
+  color: #343434;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.15);
+}
+
+.help-page .accordion-menu .MuiAccordion-root::before {
+  display: none;
+}
+
+.help-page .accordion-menu .MuiAccordionSummary-root {
+  font-weight: 600;
+}
+
+.help-page .accordion-menu .MuiAccordionSummary-expandIconWrapper {
+  color: #548b27;
+}
+
+.help-page .accordion-menu .MuiAccordionDetails-root {
+  color: #6b6b6b;
+  border-top: 1px solid #ececec;
 }
 
 .help-page .admin-letter-box {
-  padding: 60px;
+  padding: 50px;
   width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
+  background: #ffffff;
+  border: 2px solid #548b27;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25);
 }
 
 .help-page .admin-letter-box .admin-letter-container {
@@ -107,31 +144,26 @@
 }
 
 .help-page .admin-letter-frame span {
-  font-family: "ABeeZee";
+  font-family: 'Poppins', sans-serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 24px;
   line-height: 28px;
-  color: #140342;
+  color: #c38136;
 }
 
 .help-page .admin-letter-frame p {
-  margin-top: 20px;
-  font-family: "Sedan";
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
   font-style: normal;
   font-weight: 400;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 26px;
-  color: #4f547b;
-}
-
-.help-page .admin-letter-container .admin-letter-frame {
-  display: flex;
-  flex-direction: column;
+  color: #6b6b6b;
 }
 
 .help-page .admin-letter-frame .admin-input-box {
-  margin-top: 30px;
+  margin-top: 25px;
   width: 100%;
   height: auto;
   display: flex;
@@ -139,44 +171,103 @@
 }
 
 .help-page .admin-letter-frame .admin-input-box label {
-  font-family: "Verdana";
+  font-family: 'Inter', sans-serif;
   font-style: normal;
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: 600;
+  font-size: 14px;
   line-height: 19px;
-  color: #140342;
+  color: #1b8348;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.help-page .admin-letter-frame .admin-input-box input {
+.help-page .admin-letter-frame .admin-input-box input,
+.help-page .admin-letter-frame .admin-input-box textarea {
   margin-top: 10px;
-  padding: 20px;
+  padding: 14px;
   width: 100%;
-  height: 60px;
-  display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
+  background: #fffcfc;
+  border: 1px solid #ececec;
   border-radius: 8px;
-  font-family: "Verdana";
+  font-family: 'Inter', sans-serif;
   font-style: normal;
   font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  font-size: 14px;
+  line-height: 22px;
+  color: #343434;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.help-page .admin-letter-frame .admin-input-box input::placeholder,
+.help-page .admin-letter-frame .admin-input-box textarea::placeholder {
+  color: #a9a9a9;
+}
+
+.help-page .admin-letter-frame .admin-input-box input:focus,
+.help-page .admin-letter-frame .admin-input-box textarea:focus {
+  border-color: #548b27;
+  box-shadow: 0 0 10px rgba(84, 139, 39, 0.2);
 }
 
 .help-page .admin-letter-frame .admin-input-box textarea {
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
   height: 150px;
+  resize: vertical;
+}
+
+.help-page .admin-letter-box .MuiButton-contained {
+  background-color: #548b27;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  padding: 10px 30px;
+  border-radius: 999px;
+}
+
+.help-page .admin-letter-box .MuiButton-contained:hover {
+  background-color: #3f6a1c;
+}
+
+.help-page .materials-box {
+  padding: 30px;
+  width: 100%;
+  height: auto;
   display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "Verdana";
-  font-style: normal;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+  border: 2px solid #548b27;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.help-page .materials-box .materials-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ececec;
+}
+
+.help-page .materials-box .materials-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.help-page .materials-box .materials-title {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1b8348;
+  margin-bottom: 8px;
+}
+
+.help-page .materials-box .materials-desc {
+  display: block;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  line-height: 1.6;
+  color: #343434;
 }

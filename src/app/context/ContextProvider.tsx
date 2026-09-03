@@ -1,15 +1,15 @@
 import React, { ReactNode, useState } from 'react';
 import Cookies from 'universal-cookie';
-import { Member } from '../../lib/types/member';
+import { Client } from '../../lib/types/client';
 import { GlobalContext } from '../hooks/useGlobals';
 
 const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const cookies = new Cookies();
-  if (!cookies.get('accessToken')) localStorage.removeItem('memberData');
+  if (!cookies.get('accessToken')) localStorage.removeItem('clientData');
 
-  const [authMember, setAuthMember] = useState<Member | null>(
-    localStorage.getItem('memberData')
-      ? JSON.parse(localStorage.getItem('memberData') as string)
+  const [authMember, setAuthMember] = useState<Client | null>(
+    localStorage.getItem('clientData')
+      ? JSON.parse(localStorage.getItem('clientData') as string)
       : null,
   );
 
@@ -25,4 +25,4 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   );
 };
 
-export default ContextProvider; // kichik amallarni bajarish uchun storage ,,react store kabi mukammale emas
+export default ContextProvider; // kichik amallarni bajarish uchun storage ,,react store kabi mukammal emas

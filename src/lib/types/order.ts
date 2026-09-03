@@ -17,7 +17,7 @@ export interface Order {
   orderTotal: number;
   orderDelivery: number;
   orderStatus: OrderStatus;
-  memberId: string;
+  clientId: string;
   createdAt: Date;
   updatedAt: Date;
   /** From Aggregation  */

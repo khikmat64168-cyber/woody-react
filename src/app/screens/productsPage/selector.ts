@@ -3,9 +3,9 @@ import { AppRootState } from '../../../lib/types/screen';
 
 const selectProductsPage = (state: AppRootState) => state.productsPage;
 
-export const retriveRestaurant = createSelector(
+export const retriveShop = createSelector(
   selectProductsPage,
-  (ProductsPage) => ProductsPage.restaurant,
+  (ProductsPage) => ProductsPage.shop,
 );
 
 export const retriveChoosenProduct = createSelector(
@@ -16,7 +16,10 @@ export const retriveChoosenProduct = createSelector(
 export const retrieveProducts = createSelector(
   selectProductsPage,
   (ProductsPage) => {
-    console.log('🔍 STAGE 7: Selector (selector.ts) → retrieveProducts ishga tushdi! Redux store dan products o\'qilyapti:', ProductsPage.products);
+    console.log(
+      "🔍 STAGE 7: Selector (selector.ts) → retrieveProducts ishga tushdi! Redux store dan products o'qilyapti:",
+      ProductsPage.products,
+    );
     return ProductsPage.products;
   },
 );

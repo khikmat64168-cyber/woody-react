@@ -1,10 +1,10 @@
-import React from "react";
+import React from 'react';
 
 export default function Advertisement() {
   return (
     <div className="ads-restaurant-frame">
       <video
-        className={"ads-video"}
+        className={'ads-video'}
         autoPlay={true}
         loop
         muted

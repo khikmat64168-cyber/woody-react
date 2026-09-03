@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" width="100%" height="100%">
+  <defs>
+    <!-- Oltinsimon / Och jigarrang sifatli gradient -->
+    <linearGradient id="warmWoodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C882" />
+      <stop offset="50%" stop-color="#E2A658" />
+      <stop offset="100%" stop-color="#C68037" />
+    </linearGradient>
+    
+    <!-- Yozuv va elementlar uchun mayin soya effekti -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#C68037" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <!-- OVAL / SPIRAL ORGANIC WOOD EMBLEM (Yog'och halqalari belgisi) -->
+    <g transform="translate(180, 10)">
+      <!-- Tashqi doira oval karkasi -->
+      <path d="M 50,5 
+               C 80,5 95,25 95,60 
+               C 95,95 80,115 50,115 
+               C 20,115 5,95 5,60 
+               C 5,25 20,5 50,5 Z" 
+            fill="none" 
+            stroke="url(#warmWoodGradient)" 
+            stroke-width="3.5" 
+            stroke-linecap="round"/>
+
+      <!-- Ichki organik tola chiziqlari va markaziy spiral -->
+      <path d="M 50,115 C 45,90 35,70 20,50 C 12,40 8,28 15,18 C 22,8 38,10 50,18 C 65,28 75,45 75,65 C 75,85 62,100 48,100 C 32,100 22,88 22,70 C 22,54 34,42 48,42 C 60,42 68,52 66,64 C 64,74 54,80 46,78 C 40,76 38,68 42,62 C 45,58 52,58 54,62" 
+            fill="none" 
+            stroke="url(#warmWoodGradient)" 
+            stroke-width="3" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"/>
+
+      <!-- Pastki chap tola shoxlanishi -->
+      <path d="M 28,105 C 18,90 12,72 14,55" 
+            fill="none" 
+            stroke="url(#warmWoodGradient)" 
+            stroke-width="2.8" 
+            stroke-linecap="round"/>
+
+      <!-- Yuqori o'ng tola chizig'i -->
+      <path d="M 68,15 C 80,30 86,50 83,72" 
+            fill="none" 
+            stroke="url(#warmWoodGradient)" 
+            stroke-width="2.8" 
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- WOODY HOME YOZUVLARI (Vertikal tekislangan minimalistik uslub) -->
+    <!-- WOODY -->
+    <text x="15" y="55" 
+          font-family="'Montserrat', 'Cinzel', 'Trajan Pro', 'Georgia', serif" 
+          font-size="28" 
+          font-weight="700" 
+          letter-spacing="5" 
+          fill="url(#warmWoodGradient)">
+      WOODY
+    </text>
+
+    <!-- HOME -->
+    <text x="16" y="88" 
+          font-family="'Montserrat', 'Cinzel', 'Trajan Pro', 'Georgia', serif" 
+          font-size="22" 
+          font-weight="400" 
+          letter-spacing="11" 
+          fill="url(#warmWoodGradient)">
+      HOME
+    </text>
+  </g>
+</svg>

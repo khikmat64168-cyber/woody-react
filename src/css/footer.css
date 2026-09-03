@@ -1,9 +1,9 @@
 .foot-desc-txt {
   margin-top: 22px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 36px;
   line-height: 34px;
   color: #e3c08d;
 }
@@ -18,10 +18,10 @@
 
 .foot-category-title {
   width: 106px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 600;
-  font-size: 24px;
+  font-size: 50px;
   line-height: 34px;
   color: #c5c8c9;
 }
@@ -33,10 +33,10 @@
   flex-direction: column;
   justify-content: space-between;
   height: 170px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 20px;
   line-height: 34px;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .find-us span {
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 700;
   font-size: 18px;
@@ -62,7 +62,7 @@
 
 .find-us div {
   margin-left: 10px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -72,7 +72,7 @@
 
 .copyright-txt {
   margin-top: 17px;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -82,7 +82,7 @@
 
 .foot-category-title:after {
   display: block;
-  content: "";
+  content: '';
   border-bottom: solid 2px #d7b686;
   transform: scaleX(0);
   transition: transform 250ms ease-in-out;

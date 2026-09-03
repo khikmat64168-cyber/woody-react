@@ -2,24 +2,26 @@
   position: relative;
   width: 100%;
   height: auto;
-  background: #f8f8ff;
+  background: #ffffff;
 }
 
 /** Products **/
 
-.products-page .products {
-  width: 100%;
-  height: auto;
-  display: flex;
-  background: #f8f8ff;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-page .products .avatar-big-box {
+.products-page {
   position: relative;
   width: 100%;
   height: auto;
+  background: white;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.products-page .products .avatar-big-box {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: auto;
+  margin-top: -150px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,24 +29,30 @@
 
 .products-page .products .top-text {
   position: relative;
-  width: 100%;
-  height: 43px;
-  margin-top: 80px;
+  width: auto;
+  max-width: 1000px;
+  height: auto;
+  margin-top: 0;
+  padding: 28px 48px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  gap: 60px;
 }
 
 .products-page .products .top-text p {
   position: relative;
-  margin-left: 380px;
+  margin: 0;
   font-family: 'Dancing Script';
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
   line-height: 43px;
-  color: #343434;
+  color: #c38136;
 }
 
 .products-page .products .single-search-big-box {
@@ -56,7 +64,7 @@
   align-items: center;
   background: #fffcfc;
   border: 1px solid #f8f8ff;
-  box-shadow: 0px 4px 4px rgba(213, 213, 213, 0.25);
+  box-shadow: 0px 4px 4px rgba(169, 219, 43, 0.25);
   border-radius: 18.5px;
   box-sizing: border-box;
 }
@@ -95,7 +103,7 @@
   color: #d7b586;
   display: flex;
   border-radius: 18px;
-  background: #343434;
+  background: #548b27;
 }
 
 .products-page .products .prev-btn,
@@ -143,8 +151,9 @@
 }
 
 .products-page .products .product-wrapper {
-  margin-left: 25px;
-  width: 100%;
+  flex: 0 0 auto;
+  width: 900px;
+  max-width: 100%;
   height: auto;
   display: flex;
   flex-direction: row;
@@ -173,6 +182,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+
+.products-page .products .product-card:hover {
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
 }
 
 .products-page .products .product-card .product-img {
@@ -180,7 +199,7 @@
   width: 273px;
   height: 275px;
   background-size: cover;
-  border-radius: 0px 50px 0px 0px;
+  border-radius: 50px 50px 0px 0px;
 }
 
 .products-page .products .product-img .product-sale {
@@ -202,7 +221,7 @@
 }
 
 .products-page .products .product-card .product-desc {
-  width: 90%;
+  width: 70%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -216,6 +235,7 @@
   font-weight: 600;
   font-size: 20px;
   line-height: 30px;
+  color: #1b8348;
 }
 
 .products-page .products .product-desc .product-desc {
@@ -225,7 +245,7 @@
   font-weight: 600;
   font-size: 24px;
   line-height: 36px;
-  color: #e3c08d;
+  color: #74490c;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -233,7 +253,7 @@
 }
 
 .products-page .products .product-img:before {
-  border-radius: 0px 50px 0px 0px;
+  border-radius: 50px 50px 0px 0px;
   content: '';
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -247,7 +267,7 @@
 }
 
 .products-page .products .product-img:hover:before {
-  border-radius: 0px 50px 0px 0px;
+  border-radius: 50px 50px 0px 0px;
   opacity: 1;
 }
 
@@ -265,7 +285,7 @@
   top: 217px;
   width: 64px;
   height: 46px;
-  left: 105px;
+  left: 15px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -273,7 +293,7 @@
   z-index: 3;
   opacity: 0;
   transition: opacity 0.5s ease;
-  background: rgb(198 0 255 / 66%);
+  background: rgb(46 204 113 / 66%);
   border: 2px solid #d7b686;
   border-radius: 10px;
   font-family: 'Poppins';
@@ -324,7 +344,7 @@
   width: 100%;
   height: 630px;
   display: flex;
-  background-color: #0d1518;
+  background-color: #95633c;
 }
 
 .products-page .products .brands-logo .family-brands {
@@ -338,7 +358,9 @@
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 90px;
 }
 
 .products-page .products .brands-logo .category-title {
@@ -346,6 +368,7 @@
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
+  gap: 20px;
   line-height: 43px;
   color: #d7b686;
 }
@@ -397,7 +420,7 @@
   font-weight: 500;
   font-size: 20px;
   line-height: 36px;
-  color: #a1a1a1;
+  color: #fffafa;
 }
 
 .products-page .products .brands-logo .review-desc {
@@ -421,9 +444,8 @@
 }
 
 .products-page .products .address {
-  margin-bottom: 60px;
   height: auto;
-  background: #f8f8ff;
+  background: #95633c;
 }
 
 .products-page .products .address .address-area {
@@ -510,7 +532,7 @@
 
 .products-page .products .about-right-desc p {
   margin-top: 10px;
-  font-family: 'Poppins';
+  font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -524,23 +546,25 @@
   justify-content: space-between;
 }
 
-.products-page .products .dishes-filter-section {
-  margin-top: 65px;
-  width: 90%;
+.products-page .products .furnitures-filter-section {
+  width: 140px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: row;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
-.products-page .products .dishes-filter-box {
+.products-page .products .furnitures-filter-box {
+  width: 100%;
   height: auto;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.products-page .products .dishes-filter-box .order {
-  margin-right: 20px;
+.products-page .products .furnitures-filter-box .order {
+  margin-right: 0;
+  border-radius: 999px;
 }
 
 .products-page .products .list-category-section {
@@ -548,11 +572,14 @@
   min-height: 600px;
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
 }
 
 .products-page .products .product-category {
-  margin-top: 60px;
-  width: 50px;
+  margin-top: 130px;
+  width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
@@ -561,17 +588,21 @@
 .products-page .product-category .category-main {
   display: flex;
   flex-direction: row;
-  justify-content: end;
-  transform: rotate(-90deg); /* Standard CSS property */
-  -moz-transform: rotate(-90deg); /* Firefox */
-  -ms-transform: rotate(-90deg); /* Edge */
-  -o-transform: rotate(-90deg); /* Opera */
-  -webkit-transform: rotate(-90deg);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
 .products-page .product-category .category-main button {
   min-width: auto;
-  margin-right: 10px;
+  border-radius: 999px;
+}
+
+.products-page
+  .product-category
+  .category-main
+  .all-btn.MuiButton-containedPrimary {
+  background-color: #1976d2;
 }
 
 .products-page .products .css-1p7b7rs-MuiBadge-badge {
@@ -581,177 +612,295 @@
 }
 
 /** ChosenProduct **/
+/* css/chosenProduct.css */
 
-.products-page .chosen-product {
-  position: relative;
+.product-detail-page {
   width: 100%;
-  height: auto;
-  background: #f8f8ff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-height: 100vh;
+  background: #1a0f07; /* To'q futurisitk yog'och/beton foni */
+  padding: 60px 0 100px 0;
+  color: #f4e8c1;
 }
 
-.products-page .chosen-product .product-container {
+.product-detail-container {
+  display: flex !important;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* Tepadagi Asosiy Bo'lim (Rasm va Ma'lumotlar) */
+.product-main-wrapper {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
-  margin-top: 80px;
-  margin-bottom: 150px;
-}
-
-.products-page .chosen-product .chosen-product-slider {
-  width: 48%;
-  height: 480px;
-  background: #ffffff;
-  box-shadow:
-    9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
+  gap: 50px;
+  background: rgba(43, 24, 10, 0.4);
+  border: 1px solid rgba(212, 163, 115, 0.2);
   border-radius: 16px;
+  padding: 40px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
   overflow: hidden;
 }
 
-.products-page .chosen-product .chosen-product-slider .swiper-area {
-  --swiper-navigation-color: #fff;
-  --swiper-pagination-color: #fff;
-  width: 100%;
-  height: 1020px;
+/* Futuristic corner accent line */
+.product-main-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #e0a96d, transparent);
+  box-shadow: 0 0 12px #e0a96d;
 }
 
-.products-page
-  .chosen-product
-  .chosen-product-slider
-  .swiper-area
-  .slider-image {
-  width: 100%;
-  height: 100%;
-}
-
-.products-page .chosen-product .chosen-product-info {
-  padding: 30px 40px;
-  width: 49%;
-  height: 480px;
-  display: flex;
-  background: #ffffff;
-  box-shadow:
-    9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
-}
-
-.products-page .chosen-product .chosen-product-info .info-box {
-  width: 100%;
-  height: auto;
+/* Chap Taraf: Galereya va Rasm */
+.product-gallery-box {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  align-items: center;
 }
 
-.products-page .chosen-product .info-box .product-name {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 36px;
-  color: #000000;
-}
-
-.products-page .chosen-product .info-box .resto-name {
-  margin-top: 16px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 15px;
-  color: #979797;
-}
-
-.products-page .chosen-product .info-box .rating-box {
-  margin-top: 20px;
+.main-image-frame {
   width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+  height: 420px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  overflow: hidden;
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
 }
 
-.products-page .chosen-product .rating-box .star-box {
-  width: auto;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.products-page .chosen-product .rating-box .evaluation-box {
-  width: auto;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.products-page .chosen-product .rating-box .evaluation-box .product-view {
-  display: flex;
-  align-items: center;
-}
-
-.products-page .chosen-product .info-box .product-desc {
-  height: 112px;
-  margin-top: 30px;
-  margin-bottom: 30px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 22px;
-  color: #000000;
-}
-
-.products-page .chosen-product .info-box .product-price {
-  margin-top: 20px;
-  margin-bottom: 20px;
+.main-image-frame img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.main-image-frame:hover img {
+  transform: scale(1.05);
+}
+
+.thumbnail-list {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.products-page .chosen-product .product-price span {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 22px;
-  color: #000000;
-}
-
-.products-page .chosen-product .button-box {
+  gap: 15px;
   width: 100%;
-  height: auto;
-  display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.products-page .chosen-product .button-box button {
-  width: 230px;
-  height: 44px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 22px;
-  color: #f8f8ff;
+.thumbnail-item {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 163, 115, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.3s ease;
 }
 
-.products-page .chosen-product .title {
-  font-family: 'Dancing Script';
-  font-style: normal;
+.thumbnail-item.active,
+.thumbnail-item:hover {
+  opacity: 1;
+  border-color: #e0a96d;
+  box-shadow: 0 0 12px rgba(224, 169, 109, 0.4);
+}
+
+.thumbnail-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* O'ng Taraf: Mahsulot Ma'lumotlari */
+.product-info-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-title {
+  font-family: 'Cinzel', serif;
   font-weight: 700;
   font-size: 36px;
-  line-height: 43px;
-  margin-top: 40px;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.product-shop-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #e0a96d;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.rating-views-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.views-count {
+  font-size: 13px;
+  color: #a38c71;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-detail-page .product-info-box .product-price.product-price {
+  font-family: 'Cinzel', serif;
+  font-size: 60px;
+  font-weight: 700;
+  color: #218a25;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(32, 206, 58, 0.506);
+}
+
+.product-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d1bc9d;
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 18px;
+  border-radius: 8px;
+  border-left: 3px solid #e0a96d;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Cyber Quantity Controls */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.quantity-btn {
+  background: transparent;
+  border: none;
+  color: #f4e8c1;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background: #e0a96d;
+  color: #1a0f07;
+}
+
+.quantity-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  width: 40px;
+  text-align: center;
+}
+
+/* Add To Cart Button */
+.add-to-cart-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #d4a373 0%, #9c6644 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  letter-spacing: 1.5px !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(156, 102, 68, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.add-to-cart-btn:hover {
+  background: linear-gradient(135deg, #e0a96d 0%, #b87333 100%) !important;
+  box-shadow: 0 0 25px rgba(224, 169, 109, 0.6) !important;
+  transform: translateY(-2px);
+}
+
+/* Pastki Bo'lim (Sharhlar / Extra Tabs) */
+.product-tabs-section {
+  background: rgba(43, 24, 10, 0.4);
+  border: 1px solid rgba(212, 163, 115, 0.15);
+  border-radius: 16px;
+  padding: 30px;
+  backdrop-filter: blur(8px);
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e0a96d;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(212, 163, 115, 0.3);
+}
+
+/* Review Card */
+.review-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(212, 163, 115, 0.15);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.review-user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.review-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid #e0a96d;
+}
+
+.review-username {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #a38c71;
+}
+
+.review-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #d1bc9d;
+  line-height: 1.6;
 }

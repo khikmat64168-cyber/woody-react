@@ -55,7 +55,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
         <Stack className="menu">
           <Box>
             <NavLink to="/">
-              <img className="brand-logo" src="/icons/bumarak.svg" />
+              <img className="brand-logo" src="/icons/iconmain.svg" />
             </NavLink>
           </Box>
           <Stack className="links">
@@ -85,7 +85,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             ) : null}
             <Box className={'hover-line'}>
               <NavLink to="/help" activeClassName={'underline'}>
-                Help
+                About Us
               </NavLink>
             </Box>
             <Basket
@@ -99,8 +99,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             {!authMember ? (
               <Box>
                 <Button
-                  variant="contained"
-                  className="login-button"
+                  variant="outlined"
+                  className="nav-auth-btn"
                   onClick={() => setLoginOpen(true)}
                 >
                   Login
@@ -110,8 +110,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               <img
                 className="user-avatar"
                 src={
-                  authMember?.memberImage
-                    ? `${serverApi}/${authMember?.memberImage}`
+                  authMember?.clientImage
+                    ? `${serverApi}/${authMember?.clientImage}`
                     : '/icons/default-user.svg'
                 }
                 aria-haspopup={'true'}

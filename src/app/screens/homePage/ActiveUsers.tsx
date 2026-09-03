@@ -7,11 +7,11 @@ import AspectRatio from '@mui/joy/AspectRatio';
 import { useSelector } from 'react-redux';
 import { createSelector } from 'reselect';
 
-import { retrievePopularDishes, retrieveTopUsers } from './selector';
+import { retrievePopularFurnitures, retrieveTopUsers } from './selector';
 import { Product } from '../../../lib/types/product';
 import { ProductCollection } from '../../../lib/enums/product.enum';
 import { serverApi } from '../../../lib/config';
-import { Member } from '../../../lib/types/member';
+import { Client } from '../../../lib/types/client';
 
 /** REDUX SLICE & SELECTOR */
 
@@ -29,13 +29,13 @@ export default function ActiveUsers() {
           <Stack className={'cards-frame'}>
             <CssVarsProvider>
               {topUsers.length !== 0 ? (
-                topUsers.map((member: Member) => {
-                  const imagePath = member.memberImage
-                    ? `${serverApi}/${member.memberImage}`
+                topUsers.map((client: Client) => {
+                  const imagePath = client.clientImage
+                    ? `${serverApi}/${client.clientImage}`
                     : '/icons/default-user.svg';
                   return (
                     <Card
-                      key={member._id}
+                      key={client._id}
                       variant="outlined"
                       className={'card'}
                     >
@@ -44,9 +44,9 @@ export default function ActiveUsers() {
                           <img src={imagePath} alt="" />
                         </AspectRatio>
                       </CardOverflow>
-                      <CardOverflow>
-                        <Typography className={'member-nickname'}>
-                          {member.memberNick}
+                      <CardOverflow className={'nickname-box'}>
+                        <Typography className={'client-nickname'}>
+                          {client.clientNick}
                         </Typography>
                       </CardOverflow>
                     </Card>

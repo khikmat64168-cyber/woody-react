@@ -7,8 +7,16 @@
 
 .homepage .static-frame {
   width: 100%;
-  height: 236px;
-  background: #343434;
+  padding: 0 24px;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+}
+
+.homepage .static-frame .static-inner {
+  width: 100%;
+  height: 150px;
+  border-radius: 24px;
+  background: #633c13;
 }
 
 .homepage .static-frame .info {
@@ -30,17 +38,17 @@
 
 .homepage .static-frame .info .static-box .static-num {
   text-align: center;
-  font-family: "Poppins";
+  font-family: 'Cinzel';
   font-size: 54px;
   font-style: normal;
   font-weight: 600;
   line-height: 80px;
-  color: #d7b686;
+  color: #cab18b;
 }
 
 .homepage .static-frame .info .static-box .static-text {
   text-align: center;
-  font-family: "Poppins";
+  font-family: 'Cinzel';
   font-size: 20px;
   font-style: normal;
   font-weight: 500;
@@ -50,23 +58,23 @@
 
 /** POPULAR DISHES **/
 
-.homepage .popular-dishes-frame {
+.homepage .popular-furnitures-frame {
   width: 100%;
   height: 580px;
   display: flex;
-  background: #f8f8ff;
+  background: #d7b686;
 }
 
-.homepage .popular-dishes-frame .popular-section {
+.homepage .popular-furnitures-frame .popular-section {
   margin-top: 45px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.homepage .popular-dishes-frame .popular-section .category-title {
+.homepage .popular-furnitures-frame .popular-section .category-title {
   text-align: center;
-  font-family: "Roboto Serif";
+  font-family: 'Roboto Serif';
   font-size: 36px;
   font-style: normal;
   font-weight: 600;
@@ -75,37 +83,43 @@
   color: #000;
 }
 
-.homepage .popular-dishes-frame .popular-section .cards-frame {
+.homepage .popular-furnitures-frame .popular-section .cards-frame {
   width: 100%;
   margin-top: 43px;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 44px; /* shu qatorni qo'shing, qiymatni xohlagancha o'zgartiring */
 }
 
-.homepage .popular-dishes-frame .cards-frame .card {
+.homepage .popular-furnitures-frame .cards-frame .card {
   min-height: 430px;
   min-width: 300px;
   cursor: pointer;
+  min-height: 430px;
+  min-width: 300px;
+  cursor: pointer;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.homepage .popular-dishes-frame .cards-frame .card .card-cover {
-  background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.4),
-      rgba(0, 0, 0, 0) 200px
-    ),
+.homepage .popular-furnitures-frame .cards-frame .card .card-cover {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 200px),
     linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 300px);
 }
 
-.homepage .popular-dishes-frame .no-data {
+.homepage .popular-furnitures-frame .no-data {
   width: 100%;
   height: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
   text-transform: capitalize;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 30px;
@@ -118,7 +132,7 @@
 .homepage .new-products-frame {
   width: 100%;
   height: 605px;
-  background: #f8f8ff;
+  background: #d7b686;
   display: flex;
 }
 
@@ -130,7 +144,7 @@
 }
 
 .homepage .new-products-frame .category-title {
-  font-family: "Dancing Script";
+  font-family: 'Dancing Script';
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
@@ -141,75 +155,25 @@
   width: 100%;
   margin: 47px 2px 2px 2px;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 44px;
 }
 
 .homepage .new-products-frame .main .card {
-  height: 335px;
-  width: 290px;
+  min-height: 430px;
+  min-width: 300px;
   cursor: pointer;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.homepage .new-products-frame .product-sale {
-  position: absolute;
-  margin-top: 10px;
-  z-index: 100;
-  width: 90px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 21px;
-  color: #f8f8ff;
-}
-
-.homepage .new-products-frame .product-detail {
-  width: auto;
-  height: 49%;
-  display: flex;
-  justify-content: center;
-  margin-top: -12px;
-  border-top: 1px solid;
-  border-color: #f8f8ff;
-  background-color: #fafbfb;
-}
-
-.homepage .new-products-frame .product-detail .info {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.homepage .new-products-frame .product-detail .title {
-  width: 65px;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .product-detail .price {
-  margin-left: 10px;
-  width: 20px;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .product-detail .divider {
-  margin: 0 10px 0 10px;
-  width: 2px;
-  background-color: #d9d9d9;
-}
-
-.homepage .new-products-frame .product-detail .views {
-  display: flex;
-  align-items: center;
-  font-weight: 500;
+.homepage .new-products-frame .main .card .card-cover {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 200px),
+    linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 300px);
 }
 
 .homepage .new-products-frame .no-data {
@@ -219,7 +183,7 @@
   justify-content: center;
   align-items: center;
   text-transform: capitalize;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 30px;
@@ -252,7 +216,7 @@
 .homepage .active-users-frame {
   width: 100%;
   height: 550px;
-  background: #f8f8ff;
+  background: #804d0f;
   display: flex;
 }
 
@@ -261,20 +225,31 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 50px;
+
+  color: #ebf1e6;
 }
 
 .homepage .active-users-frame .category-title {
-  font-family: "Dancing Script";
+  font-family: 'Dancing Script';
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
   line-height: 43px;
 }
 
+.homepage .active-users-frame .cards-frame {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 44px;
+}
+
 .homepage .cards-frame {
   width: 100%;
   margin-top: 20px;
   flex-direction: row;
+  gap: 44px;
 }
 
 .homepage .cards-frame .card {
@@ -284,7 +259,12 @@
   cursor: pointer;
 }
 
-.homepage .cards-frame .member-nickname {
+.homepage .cards-frame .nickname-box {
+  background: #bd8434;
+}
+
+.homepage .cards-frame .client-nickname {
+  color: #ffffff;
   font-size: medium;
   text-align: center;
 }
@@ -296,12 +276,12 @@
   justify-content: center;
   align-items: center;
   text-transform: capitalize;
-  font-family: "Poppins";
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-size: 30px;
   line-height: 34px;
-  color: #e3c08d;
+  color: #804d0f;
 }
 
 /** EVENTS **/
@@ -309,17 +289,17 @@
 .homepage .events-frame {
   width: 100%;
   height: 745px;
-  background: #f8f8ff;
+  background: #804d0f;
   display: flex;
 }
 
 .homepage .events-frame .category-title {
-  font-family: "Dancing Script";
+  font-family: 'Dancing Script';
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
   line-height: 43px;
-  padding-top: 20px;
+  color: #ebf1e6;
 }
 
 .homepage .events-frame .events-main {
@@ -334,7 +314,7 @@
 .homepage .events-frame .events-main .events-text {
   width: auto;
   height: 70px;
-  margin-bottom: 40px;
+  margin: 80px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -367,7 +347,7 @@
 
 .homepage .events-frame .events-info .events-info-frame {
   position: relative;
-  width: 500px;
+  width: 600px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -390,7 +370,7 @@
   width: 90%;
   height: auto;
   bottom: 5px;
-  background: #f8f8ff;
+  background: #6b3b00;
   box-shadow: 0px 40px 30px rgba(25, 25, 46, 0.04);
   border-radius: 8px;
 }
@@ -402,6 +382,7 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  color: #ebf1e6;
 }
 
 .homepage .events-frame .events-desc .events-bott .bott-left {
@@ -428,20 +409,20 @@
 }
 
 .homepage .events-frame .event-organizator .spec-text-author {
-  font-family: "GT Walsheim Pro";
+  font-family: 'GT Walsheim Pro';
   font-style: normal;
   line-height: 34px;
-  color: #140342;
+  color: #f1fb96;
 }
 
 .homepage .events-frame .bott-left .text-desc {
   margin-top: 10px;
-  font-family: "GT Walsheim Pro";
+  font-family: 'GT Walsheim Pro';
   font-style: normal;
   font-weight: 400;
   font-size: 17px;
   line-height: 26px;
-  color: #4f547b;
+  color: #ebf1e6;
 }
 
 .homepage .events-frame .bott-left .bott-info {
@@ -460,12 +441,12 @@
   flex-direction: row;
   width: auto;
   height: 100%;
-  font-family: "GT Walsheim Pro";
+  font-family: 'GT Walsheim Pro';
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
   line-height: 16px;
-  color: #4f547b;
+  color: #f1fb96;
 }
 
 .homepage .events-frame .bott-info .bott-info-main img {

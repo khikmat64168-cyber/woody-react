@@ -12,6 +12,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import "../../../css/help.css";
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
+import { materials } from "../../../lib/data/materials";
 
 export default function HelpPage() {
   const [value, setValue] = React.useState("1");
@@ -36,6 +37,7 @@ export default function HelpPage() {
                 <Tab label="TERMS" value={"1"} />
                 <Tab label="FAQ" value={"2"} />
                 <Tab label="CONTACT" value={"3"} />
+                <Tab label="MATERIALS" value={"4"} />
               </Tabs>
             </Box>
           </Box>
@@ -86,7 +88,7 @@ export default function HelpPage() {
                         <label>Your name</label>
                         <input
                           type={"text"}
-                          name={"memberNick"}
+                          name={"clientNick"}
                           placeholder={"Type your name here"}
                         />
                       </div>
@@ -94,14 +96,14 @@ export default function HelpPage() {
                         <label>Your email</label>
                         <input
                           type={"text"}
-                          name={"memberEmail"}
+                          name={"clientEmail"}
                           placeholder={"Type your email here"}
                         />
                       </div>
                       <div className={"admin-input-box"}>
                         <label>Message</label>
                         <textarea
-                          name={"memberMsg"}
+                          name={"clientMsg"}
                           placeholder={"Your message"}
                         ></textarea>
                       </div>
@@ -116,6 +118,22 @@ export default function HelpPage() {
                       </Box>
                     </form>
                   </Stack>
+                </Stack>
+              </TabPanel>
+              <TabPanel value={"4"}>
+                <Stack className={"materials-box"}>
+                  {materials.map((value, number) => {
+                    return (
+                      <Box key={number} className={"materials-item"}>
+                        <Typography className={"materials-title"}>
+                          {value.title}
+                        </Typography>
+                        <Typography className={"materials-desc"}>
+                          {value.desc}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
                 </Stack>
               </TabPanel>
             </Stack>

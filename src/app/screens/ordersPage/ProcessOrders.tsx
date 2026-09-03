@@ -40,7 +40,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
       const orderId = e.target.value;
       const input: OrderUpdateInput = {
         orderId: orderId,
-        orderStatus: OrderStatus.FINISH,
+        orderStatus: OrderStatus.DELIVERED,
       };
       const order = new OrderService();
       await order.updateOrder(input);
@@ -57,7 +57,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
     }
   };
   return (
-    <TabPanel value={'3'}>
+    <TabPanel value={'2'}>
       <Stack>
         {processOrders.map((order: Order) => {
           return (
@@ -70,7 +70,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
                     <Box key={item._id} className={'orders-name-price'}>
-                      <img src={'imagePath'} className={'order-dish-img'} />
+                      <img src={imagePath} className={'order-dish-img'} />
                       <p className={'title-dish'}>{product.productName}</p>
                       <Box className={'price-box'}>
                         <p>${item.itemPrice}</p>

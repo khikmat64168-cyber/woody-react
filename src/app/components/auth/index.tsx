@@ -3,15 +3,15 @@ import { makeStyles } from '@material-ui/core/styles';
 import Modal from '@material-ui/core/Modal';
 import Backdrop from '@material-ui/core/Backdrop';
 import Fade from '@material-ui/core/Fade';
-import { Fab, Stack, TextField } from '@mui/material';
-import styled from 'styled-components';
-import LoginIcon from '@mui/icons-material/Login';
+import { Stack, TextField, Box, Button } from '@mui/material';
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import { T } from '../../../lib/types/common';
 import { Messages } from '../../../lib/config';
-import { MemberInput } from '../../../lib/types/member';
-import MemberService from '../../services/MemberService';
+import { ClientInput } from '../../../lib/types/client';
+import ClientService from '../../services/ClientService';
 import { sweetErrorHandling } from '../../../lib/sweetAlert';
 import { useGlobals } from '../../hooks/useGlobals';
+import { ClientGender } from '../../../lib/enums/client.enum';
 
 const useStyles = makeStyles((theme) => ({
   modal: {
@@ -27,15 +27,6 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
-
 interface AuthenticationModalProps {
   signupOpen: boolean;
   loginOpen: boolean;
@@ -46,30 +37,33 @@ interface AuthenticationModalProps {
 export default function AuthenticationModal(props: AuthenticationModalProps) {
   const { signupOpen, loginOpen, handleSignupClose, handleLoginClose } = props;
   const classes = useStyles();
-  const [memberNick, setMemberNick] = useState<string>('');
-  const [memberPhone, setMemberPhone] = useState<string>('');
+  const [clientNick, setClientNick] = useState<string>('');
+  const [clientPhone, setClientPhone] = useState<string>('');
 
-  const [memberPassword, setMemberPassword] = useState<string>('');
+  const [clientPassword, setClientPassword] = useState<string>('');
+
+  const [clientGender, setClientGender] = useState<ClientGender | ''>('');
 
   const { setAuthMember } = useGlobals();
 
   const handleSignupRequest = async () => {
     try {
-      console.log('inputs:', memberNick, memberPassword, memberPhone);
+      console.log('inputs:', clientNick, clientPassword, clientPhone);
       const isFullfill =
-        memberNick !== '' && memberPhone !== '' && memberPassword !== '';
+        clientNick !== '' && clientPhone !== '' && clientPassword !== '';
       if (!isFullfill) throw new Error(Messages.error3);
 
-      const signupInput: MemberInput = {
-        memberNick: memberNick,
-        memberPassword: memberPassword,
-        memberPhone: memberPhone,
+      const signupInput: ClientInput = {
+        clientNick: clientNick,
+        clientPassword: clientPassword,
+        clientPhone: clientPhone,
+        clientGender: clientGender as ClientGender,
       };
 
-      const member = new MemberService();
-      const result = await member.signup(signupInput);
+      const client = new ClientService();
+      const result = await client.signup(signupInput);
 
-      // Saving Autenticated user
+      // Saving Authenticated user
 
       setAuthMember(result);
       handleSignupClose();
@@ -82,18 +76,19 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
   const handleLoginRequest = async () => {
     try {
-      console.log('inpuuts:', memberNick, memberPassword, memberPhone);
-      const isFullfill = memberNick !== '' && memberPassword !== '';
+      console.log('inputs:', clientNick, clientPassword, clientPhone);
+      const isFullfill = clientNick !== '' && clientPassword !== '';
       if (!isFullfill) throw new Error(Messages.error3);
 
-      const loginInput: MemberInput = {
-        memberNick: memberNick,
-        memberPassword: memberPassword,
-        memberPhone: '',
+      const loginInput: ClientInput = {
+        clientNick: clientNick,
+        clientPassword: clientPassword,
+        clientPhone: '',
+        clientGender: ClientGender.MALE,
       };
 
-      const member = new MemberService();
-      const result = await member.login(loginInput);
+      const client = new ClientService();
+      const result = await client.login(loginInput);
 
       setAuthMember(result);
 
@@ -109,17 +104,17 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
   const handleUsername = (e: T) => {
     console.log(e.target.value);
-    setMemberNick(e.target.value);
+    setClientNick(e.target.value);
   };
 
-  const handleMemberPhone = (e: T) => {
+  const handleClientPhone = (e: T) => {
     console.log(e.target.value);
-    setMemberPhone(e.target.value);
+    setClientPhone(e.target.value);
   };
 
-  const handleMemberPassword = (e: T) => {
+  const handleClientPassword = (e: T) => {
     console.log(e.target.value);
-    setMemberPassword(e.target.value);
+    setClientPassword(e.target.value);
   };
 
   const handlePasswordKeyDown = (e: T) => {
@@ -143,52 +138,218 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         BackdropComponent={Backdrop}
         BackdropProps={{
           timeout: 500,
+          sx: {
+            backdropFilter: 'blur(8px)',
+            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+          },
         }}
       >
         <Fade in={signupOpen}>
           <Stack
-            className={classes.paper}
             direction={'row'}
-            sx={{ width: '800px' }}
+            sx={{
+              width: '850px',
+              minHeight: '520px',
+              backgroundColor: '#1c1917',
+              borderRadius: '24px',
+              border: '2px solid rgba(180, 83, 9, 0.3)',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
+              overflow: 'hidden',
+            }}
           >
-            <ModalImg src={'/img/auth.webp'} alt="camera" />
-            <Stack sx={{ marginLeft: '69px', alignItems: 'center' }}>
-              <h2>Signup Form</h2>
-              <TextField
-                sx={{ marginTop: '7px' }}
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                onChange={handleUsername}
-              />
-              <TextField
-                sx={{ my: '17px' }}
-                id="outlined-basic"
-                label="phone number"
-                variant="outlined"
-                onChange={handleMemberPhone}
-              />
-              <TextField
-                id="outlined-basic"
-                label="password"
-                variant="outlined"
-                onChange={handleMemberPassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: '30px', width: '120px' }}
-                variant="extended"
-                color="primary"
-                onClick={handleSignupRequest}
+            {/* Chap Taraf: Vizual Rasm va Overlay Banner */}
+            <Box
+              sx={{
+                width: '45%',
+                position: 'relative',
+                backgroundImage: 'url(/img/signup.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                display: { xs: 'none', md: 'flex' },
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                p: 4,
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(to top, rgba(28, 25, 23, 0.95), rgba(0,0,0,0.3))',
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  position: 'relative',
+                  zIndex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1,
+                }}
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                Signup
-              </Fab>
+                <WorkspacePremiumIcon sx={{ color: '#f59e0b', fontSize: 20 }} />
+                <span
+                  style={{
+                    color: '#f59e0b',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Woody Inner Circle
+                </span>
+              </Box>
+
+              <Box sx={{ position: 'relative', zIndex: 1 }}>
+                <h3
+                  style={{
+                    color: '#f5f5f4',
+                    fontFamily: 'serif',
+                    fontSize: '22px',
+                    margin: '0 0 8px 0',
+                  }}
+                >
+                  Crafted for Living.
+                </h3>
+                <p
+                  style={{
+                    color: '#a8a29e',
+                    fontSize: '12px',
+                    margin: 0,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  Join our exclusive community to unlock early drop access and
+                  bespoke interior privileges.
+                </p>
+              </Box>
+            </Box>
+
+            {/* O'ng Taraf: Form Bo'limi */}
+            <Stack
+              sx={{
+                width: { xs: '100%', md: '55%' },
+                p: '40px 48px',
+                justifyContent: 'center',
+                alignItems: 'stretch',
+                backgroundColor: '#1c1917',
+              }}
+            >
+              <Box sx={{ mb: 3 }}>
+                <h2
+                  style={{
+                    color: '#f5f5f4',
+                    fontSize: '26px',
+                    fontWeight: 700,
+                    margin: '0 0 6px 0',
+                    fontFamily: 'serif',
+                  }}
+                >
+                  Create Account
+                </h2>
+                <p style={{ color: '#a8a29e', fontSize: '13px', margin: 0 }}>
+                  Enter your details to register as a Woody member
+                </p>
+              </Box>
+
+              <Stack spacing={2.5}>
+                <TextField
+                  fullWidth
+                  id="outlined-basic"
+                  label="Username"
+                  variant="outlined"
+                  onChange={handleUsername}
+                  InputLabelProps={{
+                    style: { color: '#a8a29e', fontSize: '13px' },
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      color: '#f5f5f4',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      '& fieldset': {
+                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                      },
+                      '&:hover fieldset': { borderColor: '#d97706' },
+                      '&.Mui-focused fieldset': { borderColor: '#f59e0b' },
+                    },
+                  }}
+                />
+
+                <TextField
+                  fullWidth
+                  id="outlined-basic"
+                  label="Phone Number"
+                  variant="outlined"
+                  onChange={handleClientPhone}
+                  InputLabelProps={{
+                    style: { color: '#a8a29e', fontSize: '13px' },
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      color: '#f5f5f4',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      '& fieldset': {
+                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                      },
+                      '&:hover fieldset': { borderColor: '#d97706' },
+                      '&.Mui-focused fieldset': { borderColor: '#f59e0b' },
+                    },
+                  }}
+                />
+
+                <TextField
+                  fullWidth
+                  id="outlined-basic"
+                  label="Password"
+                  type="password"
+                  variant="outlined"
+                  onChange={handleClientPassword}
+                  onKeyDown={handlePasswordKeyDown}
+                  InputLabelProps={{
+                    style: { color: '#a8a29e', fontSize: '13px' },
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      color: '#f5f5f4',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      '& fieldset': {
+                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                      },
+                      '&:hover fieldset': { borderColor: '#d97706' },
+                      '&.Mui-focused fieldset': { borderColor: '#f59e0b' },
+                    },
+                  }}
+                />
+
+                <Button
+                  fullWidth
+                  onClick={handleSignupRequest}
+                  sx={{
+                    mt: 2,
+                    py: 1.5,
+                    borderRadius: '12px',
+                    backgroundColor: '#d97706',
+                    color: '#0c0a09',
+                    fontWeight: 700,
+                    fontSize: '14px',
+                    textTransform: 'none',
+                    boxShadow: '0 10px 20px -10px rgba(217, 119, 6, 0.5)',
+                    '&:hover': {
+                      backgroundColor: '#f59e0b',
+                    },
+                  }}
+                >
+                  Complete Registration
+                </Button>
+              </Stack>
             </Stack>
           </Stack>
         </Fade>
       </Modal>
-      /** login uchun */
       <Modal
         aria-labelledby="transition-modal-title"
         aria-describedby="transition-modal-description"
@@ -199,47 +360,191 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         BackdropComponent={Backdrop}
         BackdropProps={{
           timeout: 500,
+          sx: {
+            backdropFilter: 'blur(8px)',
+            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+          },
         }}
       >
         <Fade in={loginOpen}>
           <Stack
-            className={classes.paper}
             direction={'row'}
-            sx={{ width: '700px' }}
+            sx={{
+              width: '750px',
+              minHeight: '460px',
+              backgroundColor: '#1c1917',
+              borderRadius: '24px',
+              border: '1px solid rgba(180, 83, 9, 0.3)',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
+              overflow: 'hidden',
+            }}
           >
-            <ModalImg src={'/img/auth.webp'} alt="camera" />
-            <Stack
+            {/* Chap Taraf: Vizual Rasm va Overlay Banner */}
+            <Box
               sx={{
-                marginLeft: '65px',
-                marginTop: '25px',
-                alignItems: 'center',
+                width: '45%',
+                position: 'relative',
+                backgroundImage: 'url(/img/signup.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                display: { xs: 'none', md: 'flex' },
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                p: 4,
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(to top, rgba(28, 25, 23, 0.95), rgba(0,0,0,0.3))',
+                },
               }}
             >
-              <h2>Login Form</h2>
-              <TextField
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                sx={{ my: '10px' }}
-                onChange={handleUsername}
-              />
-              <TextField
-                id={'outlined-basic'}
-                label={'password'}
-                variant={'outlined'}
-                type={'password'}
-                onChange={handleMemberPassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: '27px', width: '120px' }}
-                variant={'extended'}
-                color={'primary'}
-                onClick={handleLoginRequest}
+              <Box
+                sx={{
+                  position: 'relative',
+                  zIndex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1,
+                }}
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                Login
-              </Fab>
+                <WorkspacePremiumIcon sx={{ color: '#f59e0b', fontSize: 20 }} />
+                <span
+                  style={{
+                    color: '#f59e0b',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Woody Inner Circle
+                </span>
+              </Box>
+
+              <Box sx={{ position: 'relative', zIndex: 1 }}>
+                <h3
+                  style={{
+                    color: '#f5f5f4',
+                    fontFamily: 'serif',
+                    fontSize: '22px',
+                    margin: '0 0 8px 0',
+                  }}
+                >
+                  Welcome Back.
+                </h3>
+                <p
+                  style={{
+                    color: '#a8a29e',
+                    fontSize: '12px',
+                    margin: 0,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  Login to continue exploring handcrafted collections and your
+                  member privileges.
+                </p>
+              </Box>
+            </Box>
+
+            {/* O'ng Taraf: Form Bo'limi */}
+            <Stack
+              sx={{
+                width: { xs: '100%', md: '55%' },
+                p: '40px 48px',
+                justifyContent: 'center',
+                alignItems: 'stretch',
+                backgroundColor: '#1c1917',
+              }}
+            >
+              <Box sx={{ mb: 3 }}>
+                <h2
+                  style={{
+                    color: '#f5f5f4',
+                    fontSize: '26px',
+                    fontWeight: 700,
+                    margin: '0 0 6px 0',
+                    fontFamily: 'serif',
+                  }}
+                >
+                  Sign In
+                </h2>
+                <p style={{ color: '#a8a29e', fontSize: '13px', margin: 0 }}>
+                  Enter your credentials to access your account
+                </p>
+              </Box>
+
+              <Stack spacing={2.5}>
+                <TextField
+                  fullWidth
+                  id="outlined-basic"
+                  label="Username"
+                  variant="outlined"
+                  onChange={handleUsername}
+                  InputLabelProps={{
+                    style: { color: '#a8a29e', fontSize: '13px' },
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      color: '#f5f5f4',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      '& fieldset': {
+                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                      },
+                      '&:hover fieldset': { borderColor: '#d97706' },
+                      '&.Mui-focused fieldset': { borderColor: '#f59e0b' },
+                    },
+                  }}
+                />
+
+                <TextField
+                  fullWidth
+                  id="outlined-basic"
+                  label="Password"
+                  type="password"
+                  variant="outlined"
+                  onChange={handleClientPassword}
+                  onKeyDown={handlePasswordKeyDown}
+                  InputLabelProps={{
+                    style: { color: '#a8a29e', fontSize: '13px' },
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      color: '#f5f5f4',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      '& fieldset': {
+                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                      },
+                      '&:hover fieldset': { borderColor: '#d97706' },
+                      '&.Mui-focused fieldset': { borderColor: '#f59e0b' },
+                    },
+                  }}
+                />
+
+                <Button
+                  fullWidth
+                  onClick={handleLoginRequest}
+                  sx={{
+                    mt: 2,
+                    py: 1.5,
+                    borderRadius: '12px',
+                    backgroundColor: '#d97706',
+                    color: '#0c0a09',
+                    fontWeight: 700,
+                    fontSize: '14px',
+                    textTransform: 'none',
+                    boxShadow: '0 10px 20px -10px rgba(217, 119, 6, 0.5)',
+                    '&:hover': {
+                      backgroundColor: '#f59e0b',
+                    },
+                  }}
+                >
+                  Sign In
+                </Button>
+              </Stack>
             </Stack>
           </Stack>
         </Fade>

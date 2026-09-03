@@ -1,7 +1,8 @@
 import {
   ProductCollection,
-  ProductSize,
   ProductStatus,
+  ProductCategory,
+  ProductVolumeSize,
 } from '../enums/product.enum';
 
 export interface Product {
@@ -12,8 +13,9 @@ export interface Product {
   productName: string;
   productPrice: number;
   productLeftCount: number;
-  productSize: ProductSize;
   productVolume: number;
+  productCategory: ProductCategory;
+  productVolumeSize: ProductVolumeSize;
   productDesc?: string;
   productImages: string[];
   productViews: number;
@@ -22,7 +24,7 @@ export interface Product {
 }
 
 export interface ProductInquery {
-  [x: string]: string | number | ProductCollection | undefined;
+  length: number;
   order: string;
   page: number;
   limit: number;

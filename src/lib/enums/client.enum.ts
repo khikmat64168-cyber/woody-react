@@ -10,13 +10,19 @@
  *  ──────────────────────────────────────────────────────────────────
  */
 
-export enum MemberType {
-  USER = 'USER',
-  RESTAURANT = 'RESTAURANT',
+export enum ClientType {
+  CLIENT = 'CLIENT',
+  SHOP = 'SHOP',
 }
 
-export enum MemberStatus {
+export enum ClientStatus {
   ACTIVE = 'ACTIVE',
-  BLOCK = 'BLOCK',
-  DELETE = 'DELETE',
+  DELETED = 'DELETED',
+  BLOCKED = 'BLOCKED',
+}
+
+export enum ClientGender {
+  MALE = 'MALE',
+  FEMALE = 'FEMALE',
+  ' ' = ' ',
 }

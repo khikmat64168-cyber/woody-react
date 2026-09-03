@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 180" width="100%" height="100%">
+  <defs>
+    <!-- Muted Terracotta to Warm Amber Accent Gradient -->
+    <linearGradient id="woodyAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C86D51" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- BACKGROUND CONTAINER (ixtiyoriy, olib tashlash ham mumkin) -->
+  <rect width="650" height="180" rx="24" fill="#1C1917" />
+
+  <!-- MINIMALIST GRAPHIC EMBLEM (Yog'och birikmasi va halqasining simvolik geometriyasi) -->
+  <g transform="translate(90, 90)">
+    <!-- Yillik halqa simvoli -->
+    <circle cx="0" cy="0" r="38" stroke="url(#woodyAccent)" stroke-width="2" fill="none" opacity="0.85"/>
+    <circle cx="0" cy="0" r="26" stroke="#44403C" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+    <circle cx="0" cy="0" r="14" stroke="url(#woodyAccent)" stroke-width="1.5" opacity="0.5" fill="none"/>
+    
+    <!-- Arch & Joinery Line (Duradgorlik burchagi) -->
+    <path d="M-16 8 L0 -8 L16 8" stroke="#F4F0EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M0 -8 L0 18" stroke="#F4F0EA" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- WORDMARK (O'ta toza va keng intervalga ega shrift) -->
+  <text x="170" y="102" 
+        font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" 
+        font-size="42" 
+        font-weight="300" 
+        letter-spacing="16" 
+        fill="#F4F0EA">
+    WOODY<tspan fill="#C86D51" font-weight="700">.</tspan>
+  </text>
+
+  <!-- SUBTITLE (Subtle Craft Tagline) -->
+  <text x="174" y="126" 
+        font-family="'Inter', -apple-system, sans-serif" 
+        font-size="9" 
+        font-weight="500" 
+        letter-spacing="8" 
+        fill="#A8A29E" 
+        opacity="0.8">
+    JAPANDI &amp; WOOD CRAFT
+  </text>
+</svg>

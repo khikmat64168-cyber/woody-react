@@ -35,14 +35,14 @@ const useBasket = () => {
 
     if (exist.quantity === 1) {
       const cartUpdate = cartItem.filter(
-        (input: CartItem) => input._id !== input._id,
+        (item: CartItem) => item._id !== input._id,
       );
       setCartItem(cartUpdate);
       localStorage.setItem('cartData', JSON.stringify(cartUpdate));
     } else {
       const cartUpdate = cartItem.map((item: CartItem) =>
-        item._id === item._id
-          ? { ...exist, quantity: exist.quantity - 1 }
+        item._id === input._id
+          ? { ...item, quantity: item.quantity - 1 }
           : item,
       );
 

@@ -1,10 +1,11 @@
+// index.tsx
 import { Box, Container, Stack } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import TelegramIcon from '@mui/icons-material/Telegram';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import { Settings } from './Settings';
-import '../../../css/userPage.css';
+import '../../../css/userPage.css'; // Yangilangan CSS fayli
 import { useGlobals } from '../../hooks/useGlobals';
 import { useHistory } from 'react-router-dom';
 import { serverApi } from '../../../lib/config';
@@ -12,64 +13,69 @@ import { serverApi } from '../../../lib/config';
 export default function UserPage() {
   const history = useHistory();
   const { authMember } = useGlobals();
-  if (!authMember) history.push('/');
+
+  // Agar foydalanuvchi tizimga kirmagan bo'lsa, bosh sahifaga yo'naltirish
+  if (!authMember) {
+    history.push('/');
+    return null; // Yo'naltirilayotganda hech narsa ko'rsatmaslik
+  }
+
   return (
     <div className={'user-page'}>
-      <Container>
+      <Container maxWidth="lg">
         <Stack className={'my-page-frame'}>
           <Stack className={'my-page-left'}>
-            <Box display={'flex'} flexDirection={'column'}>
-              <Box className={'menu-name'}>Modify Member Details</Box>
-              <Box className={'menu-content'}>
-                <Settings />
-              </Box>
+            <Box className={'menu-name'}>Account Settings</Box>
+            <Box className={'menu-content'}>
+              <Settings />
             </Box>
           </Stack>
 
           <Stack className={'my-page-right'}>
             <Box className={'order-info-box'}>
-              <Box
-                display={'flex'}
-                flexDirection={'column'}
-                alignItems={'center'}
-              >
+              <Stack alignItems={'center'}>
                 <div className={'order-user-img'}>
                   <img
                     src={
-                      authMember?.memberImage
-                        ? `${serverApi}/${authMember.memberImage}`
+                      authMember?.clientImage
+                        ? `${serverApi}/${authMember.clientImage}`
                         : '/icons/default-user.svg'
                     }
                     className={'order-user-avatar'}
                     alt="user avatar"
                   />
                   <div className={'order-user-icon-box'}>
-                    <img src={'/icons/user-badge.svg'} alt="user badge" />
+                    <img
+                      src={'/icons/user-badge.svg'}
+                      alt="user badge"
+                      width="20px"
+                    />
                   </div>
                 </div>
                 <span className={'order-user-name'}>
-                  {authMember?.memberNick}
+                  {authMember?.clientNick}
                 </span>
                 <span className={'order-user-prof'}>
-                  {authMember?.memberType}
+                  {authMember?.clientType}
                 </span>
                 <span className={'order-user-prof'}>
-                  {authMember?.memberAddress
-                    ? authMember.memberAddress
-                    : 'no Address'}
+                  {authMember?.clientAddress
+                    ? authMember.clientAddress
+                    : 'Address not specified'}
                 </span>
-              </Box>
+              </Stack>
+
               <Box className={'user-media-box'}>
-                <FacebookIcon />
-                <InstagramIcon />
-                <TelegramIcon />
-                <YouTubeIcon />
+                <FacebookIcon fontSize="small" />
+                <InstagramIcon fontSize="small" />
+                <TelegramIcon fontSize="small" />
+                <YouTubeIcon fontSize="small" />
               </Box>
+
               <p className={'user-desc'}>
-                {' '}
-                {authMember?.memberDesc
-                  ? authMember.memberDesc
-                  : ' no description '}
+                {authMember?.clientDesc
+                  ? authMember.clientDesc
+                  : 'No description provided.'}
               </p>
             </Box>
           </Stack>

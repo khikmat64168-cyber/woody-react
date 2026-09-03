@@ -4,8 +4,8 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import Button from '@mui/material/Button';
 import { useGlobals } from '../../hooks/useGlobals';
 import { T } from '../../../lib/types/common';
-import { MemberUpdateInput } from '../../../lib/types/member';
-import MemberService from '../../services/MemberService';
+import { ClientUpdateInput } from '../../../lib/types/client';
+import ClientService from '../../services/ClientService';
 import { Messages, serverApi } from '../../../lib/config';
 import {
   sweetErrorHandling,
@@ -15,20 +15,20 @@ import {
 
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
-  const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage
-      ? `${serverApi}/${authMember.memberImage}`
+  const [clientImage, setClientImage] = useState<string>(
+    authMember?.clientImage
+      ? `${serverApi}/${authMember.clientImage}`
       : '/icons/default-user.svg',
   );
 
-  // const [memberImage, setMemberImage] = useState<File | null>(null);
-  const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>(
+  // const [clientImage, setClientImage] = useState<File | null>(null);
+  const [clientUpdateInput, setClientUpdateInput] = useState<ClientUpdateInput>(
     {
-      memberNick: authMember?.memberNick ?? '',
-      memberPhone: authMember?.memberPhone ?? '',
-      memberAddress: authMember?.memberAddress ?? '',
-      memberDesc: authMember?.memberDesc ?? '',
-      memberImage: authMember?.memberImage ?? '',
+      clientNick: authMember?.clientNick ?? '',
+      clientPhone: authMember?.clientPhone ?? '',
+      clientAddress: authMember?.clientAddress ?? '',
+      clientDesc: authMember?.clientDesc ?? '',
+      clientImage: authMember?.clientImage ?? '',
     },
   );
 
@@ -43,49 +43,49 @@ export function Settings() {
       sweetErrorHandling(Messages.error5).then();
     } else {
       if (file) {
-        memberUpdateInput.memberImage = file;
-        setMemberUpdateInput({ ...memberUpdateInput });
-        setMemberImage(URL.createObjectURL(file));
+        clientUpdateInput.clientImage = file;
+        setClientUpdateInput({ ...clientUpdateInput });
+        setClientImage(URL.createObjectURL(file));
       }
     }
   };
 
-  const memberNickHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput, memberNick: e.target.value });
+  const clientNickHandler = (e: T) => {
+    clientUpdateInput.clientNick = e.target.value;
+    setClientUpdateInput({ ...clientUpdateInput, clientNick: e.target.value });
   };
 
-  const memberPhoneHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput, memberPhone: e.target.value });
+  const clientPhoneHandler = (e: T) => {
+    clientUpdateInput.clientPhone = e.target.value;
+    setClientUpdateInput({ ...clientUpdateInput, clientPhone: e.target.value });
   };
 
-  const memberAddressHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({
-      ...memberUpdateInput,
-      memberAddress: e.target.value,
+  const clientAddressHandler = (e: T) => {
+    clientUpdateInput.clientAddress = e.target.value;
+    setClientUpdateInput({
+      ...clientUpdateInput,
+      clientAddress: e.target.value,
     });
   };
 
-  const memberDescHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput, memberDesc: e.target.value });
+  const clientDescHandler = (e: T) => {
+    clientUpdateInput.clientDesc = e.target.value;
+    setClientUpdateInput({ ...clientUpdateInput, clientDesc: e.target.value });
   };
 
   const handleSubmitButton = async () => {
     try {
       if (!authMember) throw new Error(Messages.error2);
       if (
-        memberUpdateInput.memberNick === '' ||
-        memberUpdateInput.memberPhone === '' ||
-        memberUpdateInput.memberAddress === '' ||
-        memberUpdateInput.memberDesc === ''
+        clientUpdateInput.clientNick === '' ||
+        clientUpdateInput.clientPhone === '' ||
+        clientUpdateInput.clientAddress === '' ||
+        clientUpdateInput.clientDesc === ''
       ) {
         throw new Error(Messages.error3);
       }
-      const member = new MemberService();
-      const result = await member.updateMember(memberUpdateInput);
+      const client = new ClientService();
+      const result = await client.updateClient(clientUpdateInput);
 
       setAuthMember(result);
 
@@ -97,19 +97,19 @@ export function Settings() {
   };
 
   // // Rasm ko'rinishi: yangi tanlangan bo'lsa - o'sha, bo'lmasa - saqlangani, bo'lmasa - default
-  // const imagePath = memberImage
-  //   ? URL.createObjectURL(memberImage)
-  //   : authMember?.memberImage
-  //     ? `${serverApi}/${authMember.memberImage}`
+  // const imagePath = clientImage
+  //   ? URL.createObjectURL(clientImage)
+  //   : authMember?.clientImage
+  //     ? `${serverApi}/${authMember.clientImage}`
   //     : '/icons/default-user.svg';
 
   // const handleSubmitButton = async () => {
   //   try {
-  //     const input: MemberUpdateInput = { ...memberUpdate };
-  //     if (memberImage) (input as any).memberImage = memberImage;
+  //     const input: ClientUpdateInput = { ...clientUpdate };
+  //     if (clientImage) (input as any).clientImage = clientImage;
 
-  //     const member = new MemberService();
-  //     const result = await member.updateMember(input);
+  //     const client = new ClientService();
+  //     const result = await client.updateClient(input);
 
   //     setAuthMember(result);
   //     await sweetTopSuccessAlert('Modified successfully!', 700);
@@ -121,8 +121,8 @@ export function Settings() {
 
   return (
     <Box className={'settings'}>
-      <Box className={'member-media-frame'}>
-        <img src={memberImage} className={'mb-image'} alt="user" />
+      <Box className={'client-media-frame'}>
+        <img src={clientImage} className={'mb-image'} alt="user" />
         <div className={'media-change-box'}>
           <span>Upload image</span>
           <p>JPG, JPEG, PNG formats only!</p>
@@ -144,10 +144,10 @@ export function Settings() {
           <input
             className={'spec-input mb-nick'}
             type="text"
-            placeholder={authMember?.memberNick}
-            value={memberUpdateInput.memberNick}
-            name="memberNick"
-            onChange={memberNickHandler}
+            placeholder={authMember?.clientNick}
+            value={clientUpdateInput.clientNick}
+            name="clientNick"
+            onChange={clientNickHandler}
           />
         </div>
       </Box>
@@ -157,10 +157,10 @@ export function Settings() {
           <input
             className={'spec-input mb-phone'}
             type="text"
-            placeholder={authMember?.memberPhone ?? 'no phone'}
-            value={memberUpdateInput.memberPhone}
-            name="memberPhone"
-            onChange={memberPhoneHandler}
+            placeholder={authMember?.clientPhone ?? 'no phone'}
+            value={clientUpdateInput.clientPhone}
+            name="clientPhone"
+            onChange={clientPhoneHandler}
           />
         </div>
         <div className={'short-input'}>
@@ -169,13 +169,13 @@ export function Settings() {
             className={'spec-input  mb-address'}
             type="text"
             placeholder={
-              authMember?.memberAddress
-                ? authMember?.memberAddress
+              authMember?.clientAddress
+                ? authMember?.clientAddress
                 : 'no address'
             }
-            value={memberUpdateInput.memberAddress}
-            name="memberAddress"
-            onChange={memberAddressHandler}
+            value={clientUpdateInput.clientAddress}
+            name="clientAddress"
+            onChange={clientAddressHandler}
           />
         </div>
       </Box>
@@ -185,13 +185,13 @@ export function Settings() {
           <textarea
             className={'spec-textarea mb-description'}
             placeholder={
-              authMember?.memberAddress
-                ? authMember?.memberAddress
+              authMember?.clientAddress
+                ? authMember?.clientAddress
                 : 'no description'
             }
-            value={memberUpdateInput.memberDesc}
-            name="memberDesc"
-            onChange={memberDescHandler}
+            value={clientUpdateInput.clientDesc}
+            name="clientDesc"
+            onChange={clientDescHandler}
           />
         </div>
       </Box>
