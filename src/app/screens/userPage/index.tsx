@@ -46,7 +46,7 @@ export default function UserPage() {
                   />
                   <div className={'order-user-icon-box'}>
                     <img
-                      src={'/icons/user-badge.svg'}
+                      src={'/icons/profile.svg'}
                       alt="user badge"
                       width="20px"
                     />

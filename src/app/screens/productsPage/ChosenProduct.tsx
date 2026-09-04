@@ -3,8 +3,6 @@ import { Container, Stack, Box, Typography } from '@mui/material';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import Button from '@mui/material/Button';
@@ -61,7 +59,6 @@ export default function ChosenProductPage(props: ChoosenProductProps) {
 
   const [quantity, setQuantity] = useState<number>(1);
   const [activeImgIndex, setActiveImgIndex] = useState<number>(0);
-  const [isFavorite, setIsFavorite] = useState<boolean>(false);
 
   useEffect(() => {
     const product = new ProductService();
@@ -195,20 +192,6 @@ export default function ChosenProductPage(props: ChoosenProductProps) {
                 onClick={handleAddToCart}
               >
                 Add To Cart
-              </Button>
-
-              <Button
-                sx={{
-                  minWidth: '50px',
-                  height: '50px',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(212, 163, 115, 0.3)',
-                  color: isFavorite ? '#ff5252' : '#e0a96d',
-                  '&:hover': { borderBorder: '#e0a96d' },
-                }}
-                onClick={() => setIsFavorite(!isFavorite)}
-              >
-                {isFavorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
               </Button>
             </Box>
           </Box>

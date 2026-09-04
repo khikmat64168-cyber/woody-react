@@ -61,7 +61,7 @@ export default function HomeNavbar(props: HomeNavbar) {
       <div className="home-navbar">
         <motion.div
           animate={{
-            width: visible ? '60%' : '100%',
+            width: visible ? 'fit-content' : '100%',
             borderRadius: visible ? '999px' : '0px',
             backdropFilter: visible ? 'blur(10px)' : 'none',
             boxShadow: visible ? '0 4px 20px rgba(0,0,0,0.15)' : 'none',
@@ -75,9 +75,16 @@ export default function HomeNavbar(props: HomeNavbar) {
             translateX: '-50%',
             zIndex: 50,
             maxWidth: '95vw',
+            overflow: 'hidden',
           }}
         >
-          <Container className="navbar-container">
+          <Container
+            className="navbar-container"
+            sx={{
+              width: visible ? 'auto' : '100%',
+              px: visible ? '56px' : undefined,
+            }}
+          >
             <Stack className="menu">
               <Box>
                 <NavLink to="/">
@@ -106,7 +113,7 @@ export default function HomeNavbar(props: HomeNavbar) {
                 )}
                 {authMember ? (
                   <Box className={'hover-line'}>
-                    <NavLink to="/client-page" activeClassName={'underline'}>
+                    <NavLink to="/member-page" activeClassName={'underline'}>
                       My Page
                     </NavLink>
                   </Box>

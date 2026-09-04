@@ -102,7 +102,7 @@ function App() {
         <Route path="/help">
           <HelpPage />
         </Route>
-        <Route path="/">
+        <Route path="/" exact>
           {/* <Test1 /> */}
 
           <HomePage />

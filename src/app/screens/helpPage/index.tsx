@@ -15,7 +15,7 @@ import { terms } from "../../../lib/data/terms";
 import { materials } from "../../../lib/data/materials";
 
 export default function HelpPage() {
-  const [value, setValue] = React.useState("1");
+  const [value, setValue] = React.useState("4");
 
   /** HANDLERS **/
   const handleChange = (e: React.SyntheticEvent, newValue: string) => {
@@ -34,22 +34,29 @@ export default function HelpPage() {
                 aria-label="lab API tabs example"
                 className={"table_list"}
               >
-                <Tab label="TERMS" value={"1"} />
+                <Tab label="MATERIALS" value={"4"} />
                 <Tab label="FAQ" value={"2"} />
                 <Tab label="CONTACT" value={"3"} />
-                <Tab label="MATERIALS" value={"4"} />
+                <Tab label="TERMS" value={"1"} />
               </Tabs>
             </Box>
           </Box>
           <Stack>
             <Stack className={"help-main-content"}>
-              <TabPanel value={"1"}>
-                <Stack className={"rules-box"}>
-                  <Box className={"rules-frame"}>
-                    {terms.map((value, number) => {
-                      return <p key={number}>{value}</p>;
-                    })}
-                  </Box>
+              <TabPanel value={"4"}>
+                <Stack className={"materials-box"}>
+                  {materials.map((value, number) => {
+                    return (
+                      <Box key={number} className={"materials-item"}>
+                        <Typography className={"materials-title"}>
+                          {value.title}
+                        </Typography>
+                        <Typography className={"materials-desc"}>
+                          {value.desc}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
                 </Stack>
               </TabPanel>
               <TabPanel value={"2"}>
@@ -120,20 +127,13 @@ export default function HelpPage() {
                   </Stack>
                 </Stack>
               </TabPanel>
-              <TabPanel value={"4"}>
-                <Stack className={"materials-box"}>
-                  {materials.map((value, number) => {
-                    return (
-                      <Box key={number} className={"materials-item"}>
-                        <Typography className={"materials-title"}>
-                          {value.title}
-                        </Typography>
-                        <Typography className={"materials-desc"}>
-                          {value.desc}
-                        </Typography>
-                      </Box>
-                    );
-                  })}
+              <TabPanel value={"1"}>
+                <Stack className={"rules-box"}>
+                  <Box className={"rules-frame"}>
+                    {terms.map((value, number) => {
+                      return <p key={number}>{value}</p>;
+                    })}
+                  </Box>
                 </Stack>
               </TabPanel>
             </Stack>
