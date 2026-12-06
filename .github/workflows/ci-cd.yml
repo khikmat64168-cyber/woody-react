@@ -1,0 +1,79 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Har push va PR'da: o'rnatish + production build (CRA build ESLint'ni ham ishga tushiradi)
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # MUI v4 React 18 type'lari bilan peer-dep to'qnashuvi sabab
+      - run: npm ci --legacy-peer-deps
+      - name: Build
+        env:
+          # 77 ta ESLint ogohlantirishi bor (asosan unused-vars, img alt).
+          # Ular logda ko'rinadi, lekin build'ni to'xtatmaydi. Tozalangach CI=true qiling.
+          CI: false
+          # Same-origin: frontend va API bitta domenda -> so'rovlar nisbiy (/product/...)
+          REACT_APP_API_URL: ""
+          GENERATE_SOURCEMAP: false
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build
+          retention-days: 7
+
+  # Faqat main'ga push'da: build'ni VM'ga yuklash va atomik almashtirish
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-frontend
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+
+      - name: Deploy to VM
+        env:
+          SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VM_KNOWN_HOSTS }}
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_USER: ${{ secrets.VM_USER }}
+          SHA: ${{ github.sha }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
+          REL="/srv/woody-react/releases/$SHA"
+
+          # 1) Yangi release papkasiga yuklash (joriy sayt hali tegilmagan)
+          rsync -az --delete -e "$SSH" build/ "$VM_USER@$VM_HOST:$REL/"
+
+          # 2) Symlink'ni atomik almashtirish + faqat oxirgi 3 ta release'ni saqlash
+          $SSH "$VM_USER@$VM_HOST" "ln -sfn '$REL' /srv/woody-react/current.tmp \
+            && mv -Tf /srv/woody-react/current.tmp /srv/woody-react/current \
+            && cd /srv/woody-react/releases && ls -1t | tail -n +4 | xargs -r rm -rf"
+
+      - name: Public check (HTTPS)
+        env:
+          VM_HOST: ${{ secrets.VM_HOST }}
+        run: curl -fsS --retry 5 --retry-delay 5 "https://$VM_HOST/" | grep -q 'id="root"'
