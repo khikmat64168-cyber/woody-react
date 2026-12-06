@@ -1,4 +1,22 @@
-# Getting Started with Create React App
+# Woody — furniture shop frontend
+
+[![CI/CD](https://github.com/khikmat64168-cyber/woody-react/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/khikmat64168-cyber/woody-react/actions/workflows/ci-cd.yml)
+
+**Live:** https://woody-shop.eastasia.cloudapp.azure.com
+· Backend: [woody](https://github.com/khikmat64168-cyber/woody)
+
+React 18 + TypeScript (Create React App), Redux Toolkit, MUI.
+
+```bash
+npm ci --legacy-peer-deps   # MUI v4 + React 18 types peer-dep conflict
+npm start                   # http://localhost:3000, API from REACT_APP_API_URL in .env
+```
+
+Deployed by GitHub Actions on every push to `main`. See **[DEPLOY.md](DEPLOY.md)**.
+
+---
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app), using the [Redux] and [Redux Toolkit] TS template.
 
